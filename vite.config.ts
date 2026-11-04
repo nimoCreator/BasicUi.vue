@@ -13,7 +13,7 @@ export default defineConfig({
       // każda zmiana w BasicUi/src/*.vue przeładowuje się od razu (HMR), bez budowania.
       { find: /^@nimo\/basic-ui$/, replacement: `${libSrc}/index.ts` },
       // style.css w trybie dev to po prostu tokeny (reszta stylów jest w komponentach)
-      { find: /^@nimo\/basic-ui\/style\.css$/, replacement: `${libSrc}/styles/tokens.css` },
+      { find: /^@nimo\/basic-ui\/style\.css$/, replacement: `${libSrc}/styles/vars.css` },
       { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
     ],
     // jedna kopia Vue dla playgroundu i biblioteki
