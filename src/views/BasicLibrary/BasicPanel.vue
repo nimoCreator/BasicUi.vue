@@ -6,20 +6,19 @@
         <BasicPanel icon="mdi:heart">
         </BasicPanel>
 
-        <BasicPanel title="Title" icon="mdi:heart">
+        <BasicPanel label="Label" icon="mdi:heart">
             Inner Text
         </BasicPanel>
-        <BasicPanel title="Title" icon="mdi:heart">
+        <BasicPanel label="Label" icon="mdi:heart">
         </BasicPanel>
-        <BasicPanel title="Title">
+        <BasicPanel label="Label">
         </BasicPanel>
-        <BasicPanel title="Title">
+        <BasicPanel label="Label">
             Inner Text
         </BasicPanel>
         <BasicPanel>
             Inner Text
         </BasicPanel>
         <BasicPanel/>
-
     </BasicVerticalFlex>
 </template>

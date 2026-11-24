@@ -1,6 +1,6 @@
 <template>
     <BasicVerticalFlex gap="unit-l">
-        <BasicPanel icon="mdi:sitemap" title="Sitemap">
+        <BasicPanel icon="mdi:sitemap" label="Sitemap">
             <BasicVerticalFlex gap="unit-s">
                 <div v-for="route in routes" :key="route.path" class="siteMapRow">
                     <BasicNavlink :to="route.path" :icon="route.meta.icon" :label="String(route.name)"/>

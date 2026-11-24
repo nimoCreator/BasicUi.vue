@@ -13,6 +13,29 @@ declare module 'vue-router' {
   }
 }
 
+const componentViews = import.meta.glob('../views/BasicLibrary/*.vue')
+
+// docs page for a library component: /components/<Name> -> views/BasicLibrary/<Name>.vue
+function componentRoute(name: string, icon: string): RouteRecordRaw {
+  const component = componentViews[`../views/BasicLibrary/${name}.vue`]
+  if (!component) throw new Error(`Missing docs view: views/BasicLibrary/${name}.vue`)
+  return {
+    path: `/components/${name}`,
+    name: `component-${name}`,
+    component,
+    meta: {
+      icon,
+      canFavorite: true,
+      trackVisit: true,
+      showInSitemap: true,
+      showInNavbar: true,
+      // "BasicHorizontalLine" -> "Basic Horizontal Line"
+      navbarName: name.replace(/(?<=[a-z])(?=[A-Z])/g, ' '),
+      navbarSection: 'Components',
+    },
+  }
+}
+
 const routes: RouteRecordRaw[] = [
   {
     path: '/',
@@ -42,34 +65,17 @@ const routes: RouteRecordRaw[] = [
       navbarSection: "Meta",
     },
   },
-  {
-    path: '/components/BasicIcon',
-    name: 'component-BasicIcon',
-    component: () => import('../views/BasicLibrary/BasicIcon.vue'),
-    meta: { 
-      icon: 'mdi:emoticon-outline', 
-      canFavorite: true, 
-      trackVisit: true, 
-      showInSitemap: true, 
-      showInNavbar: true,
-      navbarName: "Basic Icon",
-      navbarSection: "Components",
-    },
-  },
-  {
-    path: '/components/BasicPanel',
-    name: 'component-BasicPanel',
-    component: () => import('../views/BasicLibrary/BasicPanel.vue'),
-    meta: { 
-      icon: 'mdi:view-dashboard-outline', 
-      canFavorite: true, 
-      trackVisit: true, 
-      showInSitemap: true, 
-      showInNavbar: true,
-      navbarName: "Basic Panel",
-      navbarSection: "Components",
-    },
-  },
+  componentRoute('BasicIcon', 'mdi:emoticon-outline'),
+  componentRoute('BasicPanel', 'mdi:view-dashboard-outline'),
+  componentRoute('BasicButton', 'mdi:gesture-tap-button'),
+  componentRoute('BasicInput', 'mdi:form-textbox'),
+  componentRoute('BasicAvatar', 'mdi:account-circle'),
+  componentRoute('BasicHorizontalLine', 'mdi:minus'),
+  componentRoute('BasicSection', 'mdi:format-section'),
+  componentRoute('BasicCompare', 'mdi:compare-horizontal'),
+  componentRoute('BasicPre', 'mdi:code-tags'),
+  componentRoute('BasicParagraph', 'mdi:format-paragraph'),
+  componentRoute('BasicLabel', 'mdi:label-outline'),
   {
     path: '/author',
     name: 'author',
@@ -89,6 +95,11 @@ const routes: RouteRecordRaw[] = [
 export const router = createRouter({
   history: createWebHistory(),
   routes,
+  // content scrolls inside BasicMain, not the window, so scroll the target element itself
+  scrollBehavior(to) {
+    if (to.hash) document.querySelector(to.hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    return false
+  },
 })
 
 router.afterEach((to) => {

@@ -1,6 +1,6 @@
 <template>
     <BasicVerticalFlex gap="unit-l">
-        <BasicPanel icon="mdi:home" title="BasicUi Playground">
+        <BasicPanel icon="mdi:home" label="BasicUi Playground">
             A home for trying out the BasicUi component library. Use the sitemap to browse every component's docs page.
         </BasicPanel>
     </BasicVerticalFlex>

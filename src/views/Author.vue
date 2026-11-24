@@ -1,6 +1,6 @@
 <template>
     <BasicVerticalFlex gap="unit-l">
-        <BasicPanel icon="mdi:account" title="Author">
+        <BasicPanel icon="mdi:account" label="Author">
             Sebastian Legierski
         </BasicPanel>
     </BasicVerticalFlex>
