@@ -1,7 +1,12 @@
 <template>
   <BasicSiteLayout>
-    <BasicNavbar>
-      <NavbarContent />
+    <BasicNavbar :logo="{ icon: 'mdi:hexagon-multiple-outline', text: 'BasicUI' }">
+      <template #default="{ extended }">
+        <NavbarContent :extended="extended" />
+      </template>
+      <template #footer="{ extended }">
+        <BasicColorSchemeSwitch v-if="extended" />
+      </template>
     </BasicNavbar>
     <BasicMain>
       <RouterView />

@@ -37,6 +37,21 @@
             </BasicCompare>
         </BasicPanel>
 
+        <BasicPanel icon="ms:notifications" label="Frame and notifications">
+            <BasicCompare sizes="auto 1fr">
+                <span class="breathingSpace"><BasicAvatar name="Ada Lovelace" frame/></span>
+                <BasicPre syntax="vue">{{ code.frame }}</BasicPre>
+            </BasicCompare>
+            <BasicCompare sizes="auto 1fr">
+                <span class="breathingSpace"><BasicAvatar name="Ada Lovelace" notification/></span>
+                <BasicPre syntax="vue">{{ code.dot }}</BasicPre>
+            </BasicCompare>
+            <BasicCompare sizes="auto 1fr">
+                <span class="breathingSpace"><BasicAvatar name="Ada Lovelace" :notification-count="3"/></span>
+                <BasicPre syntax="vue">{{ code.count }}</BasicPre>
+            </BasicCompare>
+        </BasicPanel>
+
         <BasicPanel icon="mdi:resize" label="Sizes">
             <BasicCompare v-for="s in sizes" :key="s" sizes="auto 1fr">
                 <BasicAvatar name="Ada Lovelace" :size="s"/>
@@ -62,6 +77,9 @@ export default {
                 icon: '<BasicAvatar icon="mdi:robot" name="Bot"/>',
                 initials2: '<BasicAvatar name="Ada Lovelace"/>',
                 empty: '<BasicAvatar/>',
+                frame: '<BasicAvatar name="Ada Lovelace" frame/>',
+                dot: '<BasicAvatar name="Ada Lovelace" notification/>',
+                count: '<BasicAvatar name="Ada Lovelace" :notification-count="3"/>',
             },
         }
     },

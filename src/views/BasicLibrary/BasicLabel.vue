@@ -6,8 +6,8 @@
                 <BasicPre syntax="vue">{{ code.basic }}</BasicPre>
             </BasicCompare>
             <BasicParagraph>
-                A short piece of text with an optional icon. <code>stylized</code> adds the
-                <code>basicLabelStylized</code> class for a more prominent look.
+                A short piece of text with an optional icon. <code>styling</code> is <code>plain</code> (default), <code>heading</code>
+                (small caps title of a block) or <code>badge</code> (pill). <code>tone</code> colours it. The old <code>stylized</code> still works and means <code>heading</code>.
             </BasicParagraph>
         </BasicPanel>
 
@@ -24,6 +24,16 @@
                 <BasicLabel icon="ms:star" stylized>Icon + stylized</BasicLabel>
                 <BasicPre syntax="vue">{{ code.iconStylized }}</BasicPre>
             </BasicCompare>
+            <BasicCompare sizes="auto 1fr">
+                <span class="breathingSpace labelDemoRow">
+                    <BasicLabel styling="badge">Vue</BasicLabel>
+                    <BasicLabel styling="badge" tone="accent">Nowe</BasicLabel>
+                    <BasicLabel styling="badge" tone="success">Gotowe</BasicLabel>
+                    <BasicLabel styling="badge" tone="warning">W trakcie</BasicLabel>
+                    <BasicLabel styling="badge" tone="danger">Pilne</BasicLabel>
+                </span>
+                <BasicPre syntax="vue">{{ code.badges }}</BasicPre>
+            </BasicCompare>
         </BasicPanel>
     </BasicVerticalFlex>
 </template>
@@ -38,8 +48,18 @@ export default {
                 stylized: '<BasicLabel stylized>Stylized</BasicLabel>',
                 icon: '<BasicLabel icon="mdi:tag" label="With icon"/>',
                 iconStylized: '<BasicLabel icon="mdi:star" stylized>Icon + stylized</BasicLabel>',
+                badges: '<BasicLabel styling="badge" tone="accent">Nowe</BasicLabel>\n<!-- tone: neutral | accent | success | warning | danger -->',
             },
         }
     },
 }
 </script>
+
+<style scoped>
+.labelDemoRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--unit-s);
+}
+</style>

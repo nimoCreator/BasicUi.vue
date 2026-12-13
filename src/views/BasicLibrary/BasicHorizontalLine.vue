@@ -4,9 +4,14 @@
             <BasicHorizontalLine/>
             <BasicPre syntax="vue">{{ code.basic }}</BasicPre>
             <BasicParagraph>
-                A horizontal separator. <code>height</code> and <code>color</code> take token names
-                in dash-form (<code>unit-xs</code>, <code>accent</code>), not raw CSS values.
+                A horizontal separator, 1px in the border colour by default. <code>height</code> takes a unit token or CSS length,
+                <code>color</code> a palette name (<code>accent</code>, <code>red</code>), a <code>--variable</code> or plain CSS.
             </BasicParagraph>
+        </BasicPanel>
+
+        <BasicPanel icon="ms:label" label="With a label">
+            <BasicHorizontalLine label="lub"/>
+            <BasicPre syntax="vue">{{ '<BasicHorizontalLine label="lub"/>' }}</BasicPre>
         </BasicPanel>
 
         <BasicPanel icon="mdi:format-line-weight" label="Heights">

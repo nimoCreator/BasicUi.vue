@@ -22,9 +22,9 @@
                 <BasicIcon :icon="customIcon" :iconSize="customSize" :label="customLabel" class="breathingSpace"/>  
                 <BasicPre syntax="vue">
                     &lt;BasicIcon<br>
-                        <BasicIndent size="4ch"/>icon="<BasicSelect v-model="customIcon" :list="iconExamplesList" custom/>"<br>
-                        <BasicIndent size="4ch"/>iconSize="<BasicSelect v-model="customSize" :list="iconSizesList" custom/>"<br>
-                        <BasicIndent size="4ch"/>label="<BasicSelect v-model="customLabel" :list="labelExamplesList" custom/>"<br>
+                        <BasicIndent size="4ch"/>icon="<BasicSelect v-model="customIcon" styling="inline" :options="iconExamplesList" custom/>"<br>
+                        <BasicIndent size="4ch"/>iconSize="<BasicSelect v-model="customSize" styling="inline" :options="iconSizesList" custom/>"<br>
+                        <BasicIndent size="4ch"/>label="<BasicSelect v-model="customLabel" styling="inline" :options="labelExamplesList" custom/>"<br>
                     /&gt;
                 </BasicPre>
             </BasicCompare>

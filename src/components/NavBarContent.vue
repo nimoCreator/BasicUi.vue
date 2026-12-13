@@ -1,49 +1,60 @@
 <template>
-    <BasicVerticalFlex gap="unit-s" class="navBarContent">
-        <BasicSection
-            v-for="(sectionRoutes, sectionName) in navbarSections"
-            :key="sectionName"
-            :label="sectionName">
-            <BasicNavlink 
-                v-for="route in sectionRoutes" 
-                :key="route.path" 
-                :to="route.path" 
-                :icon="route.meta.icon" 
-                :label="String(route.meta.navbarName)"/>
-        </BasicSection>
-    </BasicVerticalFlex>
+    <div :class="['navBarContent', { navBarContentCollapsed: !extended }]">
+        <BasicMenu :items="menuItems" :orientation="extended ? 'vertical' : 'compact'" label="Playground"/>
+    </div>
 </template>
 
 <script lang="ts">
-import { router } from '../scripts/router'
+import { defineComponent } from 'vue'
+import type { BasicMenuItem, BasicMenuLink } from '@nimo/basic-ui'
+import { router, navbarGroups, type NavbarGroup } from '../scripts/router'
 
-export default {
-    name: "NavbarContent",
+export default defineComponent({
+    name: 'NavbarContent',
+    props: {
+        // wide sidebar menu or the icon rail when BasicNavbar is collapsed
+        extended: { type: Boolean, default: true },
+    },
     computed: {
+        // routes in the order they're declared in router.ts (getRoutes() sorts them by path rank)
         routes() {
-            return router.getRoutes().filter((route) => route.meta.showInNavbar)
+            return router.options.routes.filter((route) => route.meta?.showInNavbar)
         },
-        navbarSections() {
-            const sections: Record<string, any[]> = {}
+        // route meta -> BasicMenu items: plain pages first, a line, then a collapsible group per navbarGroup
+        menuItems(): BasicMenuItem[] {
+            const pages: BasicMenuLink[] = []
+            const groups: Partial<Record<NavbarGroup, BasicMenuLink>> = {}
+
             this.routes.forEach((route) => {
-                const section = route.meta.navbarSection || "Other"
-                if (!sections[section]) {
-                    sections[section] = []
+                const meta = route.meta ?? {}
+                const groupName = meta.navbarGroup as NavbarGroup | undefined
+                const link: BasicMenuLink = {
+                    key: route.path,
+                    label: meta.navbarName ?? String(route.name),
+                    icon: meta.icon,
+                    color: groupName ? navbarGroups[groupName] : meta.navbarColor,
+                    to: route.path,
                 }
-                sections[section].push(route)
+                if (!groupName) return pages.push(link)
+
+                const group = (groups[groupName] ??= { key: `group-${groupName}`, label: groupName, children: [] })
+                group.children!.push(link)
             })
-            return sections
+
+            return [...pages, { type: 'separator', key: 'separator-components' }, ...Object.values(groups)]
         },
     },
-}
+})
 </script>
 
 <style scoped>
-.navBarContent {
-    height: 100%;
+.navBarContentCollapsed {
+    display: flex;
+    justify-content: center;
 }
-
-.navBarContentSchemeSwitch {
-    margin-top: auto;
+/* the navbar already is the rail, so the compact menu drops its own frame */
+.navBarContentCollapsed :deep(.basicMenuCompact) {
+    border-color: transparent;
+    background: transparent;
 }
 </style>
